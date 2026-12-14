@@ -1,14 +1,17 @@
-# DEMO TRADER — Telegram Mini App (candlestick update)
+# DEMO TRADER — обновление Positions + Zoom
 
-Educational demo-only simulator. It uses public Binance market data:
-- REST klines endpoint for the latest 100 historical candles.
-- Public WebSocket kline stream for updates to the active candle.
-- 1m, 5m, 15m, 1h, 4h and 1d intervals.
-- Canvas-rendered Japanese candlesticks and volume bars.
-- Virtual $10,000 balance, demo buys/sells, portfolio and local trade history.
+Учебный Telegram Mini App с виртуальным балансом и публичными рыночными котировками.
 
-## Publish
-Upload the four files in this folder to the root of your GitHub repository, replacing the existing files, then wait for GitHub Pages to redeploy.
+## Что нового
+- Приближение/отдаление свечного графика щипком двумя пальцами, кнопками +/− и колёсиком мыши.
+- Перемещение графика по истории одним пальцем.
+- Виртуальные позиции Long и Short с выбором маржи и плеча (1×, 2×, 3×, 5×, 10×).
+- Отображение цены входа, текущей цены, объёма, маржи и плавающего PnL.
+- Закрытие позиции с фиксацией результата в виртуальном балансе и истории.
+- Данные сохраняются локально в браузере.
 
-## Data sources
-Binance public Spot market-data REST API and WebSocket streams. Market-data access can vary by network/region. The app does not execute real orders or connect to a real trading account.
+## Установка на GitHub Pages
+Заменить в репозитории файлы `index.html`, `style.css`, `app.js` и `README.md` на файлы из этого архива. После commit подождать обновления GitHub Pages и открыть Mini App заново.
+
+## Важно
+Это только симулятор: реальные ордера не отправляются, деньги не принимаются и не выводятся. Цены и свечи загружаются из публичных рыночных API Binance. Плечо — учебная модель, а не точная копия механики биржи; комиссии упрощены, ликвидация и funding не моделируются.

@@ -10,67 +10,37 @@
 </head>
 <body>
   <main class="app">
-    <header class="top">
-      <div><div class="eyebrow">ТРЕЙДИНГ-СИМУЛЯТОР</div><h1>DEMO <span>TRADER</span></h1></div>
-      <div class="live"><i></i> DEMO LIVE</div>
-    </header>
-
+    <header class="top"><div><div class="eyebrow">ТРЕЙДИНГ-СИМУЛЯТОР</div><h1>DEMO <span>TRADER</span></h1></div><div class="live"><i></i> DEMO LIVE</div></header>
     <section class="balance card">
-      <div class="muted">ВИРТУАЛЬНЫЙ БАЛАНС</div>
-      <div class="money" id="equity">$10,000.00</div>
+      <div class="muted">КАПИТАЛ ДЕМО-СЧЁТА</div><div class="money" id="equity">$10,000.00</div>
       <div class="balance-bottom"><span>Свободно: <b id="cash">$10,000.00</b></span><span id="pnl" class="positive">+$0.00 (0.00%)</span></div>
     </section>
-
-    <nav class="tabs">
-      <button class="tab active" data-tab="market">Рынок</button>
-      <button class="tab" data-tab="portfolio">Портфель</button>
-      <button class="tab" data-tab="history">История</button>
-    </nav>
-
+    <nav class="tabs"><button class="tab active" data-tab="market">Рынок</button><button class="tab" data-tab="portfolio">Позиции</button><button class="tab" data-tab="history">История</button></nav>
     <section id="market" class="panel">
       <div class="section-title"><h2>Рынок</h2><span class="muted small" id="connection">Загрузка котировок…</span></div>
       <div id="coins" class="coins"></div>
-
       <section class="chart-card card">
-        <div class="chart-head">
-          <div><div class="muted small" id="chartName">BITCOIN / USDT</div><div class="chart-price" id="chartPrice">—</div></div>
-          <div class="chart-change" id="chartChange">Загрузка…</div>
+        <div class="chart-head"><div><div class="muted small" id="chartName">BITCOIN / USDT</div><div class="chart-price" id="chartPrice">—</div></div><div class="chart-change" id="chartChange">Загрузка…</div></div>
+        <div class="intervals">
+          <button class="interval active" data-interval="1m">1м</button><button class="interval" data-interval="5m">5м</button><button class="interval" data-interval="15m">15м</button><button class="interval" data-interval="1h">1ч</button><button class="interval" data-interval="4h">4ч</button><button class="interval" data-interval="1d">1д</button>
         </div>
-        <div class="intervals" id="intervals">
-          <button class="interval active" data-interval="1m">1м</button>
-          <button class="interval" data-interval="5m">5м</button>
-          <button class="interval" data-interval="15m">15м</button>
-          <button class="interval" data-interval="1h">1ч</button>
-          <button class="interval" data-interval="4h">4ч</button>
-          <button class="interval" data-interval="1d">1д</button>
-        </div>
+        <div class="chart-tools"><span>График: щипок для масштаба · свайп для прокрутки</span><div><button id="zoomOut" aria-label="Уменьшить">−</button><button id="zoomIn" aria-label="Увеличить">+</button><button id="zoomReset">Сброс</button></div></div>
         <div class="chart-wrap"><canvas id="candleChart"></canvas><div id="chartMessage" class="chart-message">Загружаем свечи…</div></div>
         <div class="chart-legend"><span><i class="green-dot"></i> Рост</span><span><i class="red-dot"></i> Падение</span><span id="candleTime">Данные рынка</span></div>
       </section>
-
       <section class="trade card">
-        <div class="section-title"><h2>Демо-сделка</h2><span class="pill" id="selectedSymbol">BTC/USDT</span></div>
+        <div class="section-title"><h2>Открыть позицию</h2><span class="pill" id="selectedSymbol">BTC/USDT</span></div>
         <div class="selected-price" id="selectedPrice">—</div>
-        <label for="amount">Сумма сделки (USDT)</label>
-        <div class="input-wrap"><span>$</span><input id="amount" type="number" min="1" step="1" value="100" inputmode="decimal"></div>
-        <div class="trade-actions"><button id="buy" class="buy">Купить</button><button id="sell" class="sell">Продать</button></div>
-        <p class="hint">Только виртуальные средства. Комиссия симуляции: 0.1%. Реальные сделки не совершаются.</p>
+        <div class="trade-grid"><div><label for="amount">Маржа (USDT)</label><div class="input-wrap"><span>$</span><input id="amount" type="number" min="1" step="1" value="100" inputmode="decimal"></div></div>
+        <div><label for="leverage">Плечо симулятора</label><select id="leverage"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5" selected>5×</option><option value="10">10×</option></select></div></div>
+        <div class="order-preview" id="orderPreview">Объём позиции: —</div>
+        <div class="trade-actions"><button id="long" class="buy">Открыть Long ↗</button><button id="short" class="sell">Открыть Short ↘</button></div>
+        <p class="hint">Только учебная симуляция. Long получает виртуальную прибыль при росте цены, Short — при падении. Плечо увеличивает и прибыль, и убыток. Реальные сделки не совершаются.</p>
       </section>
     </section>
-
-    <section id="portfolio" class="panel hidden">
-      <div class="section-title"><h2>Мои активы</h2><span class="muted small">Демо-счёт</span></div>
-      <div id="holdings" class="list card"></div>
-    </section>
-
-    <section id="history" class="panel hidden">
-      <div class="section-title"><h2>История сделок</h2><span class="muted small">Последние операции</span></div>
-      <div id="historyList" class="list card"></div>
-    </section>
-
+    <section id="portfolio" class="panel hidden"><div class="section-title"><h2>Открытые позиции</h2><span class="muted small">Демо-счёт</span></div><div id="positions" class="positions"></div><div class="section-title section-gap"><h2>Старые спотовые активы</h2></div><div id="holdings" class="list card"></div></section>
+    <section id="history" class="panel hidden"><div class="section-title"><h2>История операций</h2><span class="muted small">Последние операции</span></div><div id="historyList" class="list card"></div></section>
     <footer>Учебный симулятор · Котировки рынка · Без реальных денег</footer>
   </main>
-  <div id="toast" class="toast"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+  <div id="toast" class="toast"></div><script src="app.js"></script>
+</body></html>
