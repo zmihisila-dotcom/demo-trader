@@ -1,26 +1,14 @@
-# DEMO TRADER — Telegram Mini App
+# DEMO TRADER — Telegram Mini App (candlestick update)
 
-Учебный симулятор криптотрейдинга с виртуальным балансом $10,000 и публичными live-котировками Binance.
+Educational demo-only simulator. It uses public Binance market data:
+- REST klines endpoint for the latest 100 historical candles.
+- Public WebSocket kline stream for updates to the active candle.
+- 1m, 5m, 15m, 1h, 4h and 1d intervals.
+- Canvas-rendered Japanese candlesticks and volume bars.
+- Virtual $10,000 balance, demo buys/sells, portfolio and local trade history.
 
-## Что уже работает
-- Котировки BTC, ETH, TON, SOL и BNB через публичный Binance WebSocket.
-- Автоматическое обновление цен.
-- Покупка/продажа за виртуальные USDT с симуляционной комиссией 0.1%.
-- Портфель, история сделок, расчёт стоимости счёта и P/L.
-- Сохранение демо-прогресса в localStorage браузера.
-- Telegram Web App SDK: разворачивание Mini App и цвета интерфейса.
+## Publish
+Upload the four files in this folder to the root of your GitHub repository, replacing the existing files, then wait for GitHub Pages to redeploy.
 
-## Запуск локально
-Открой папку через локальный веб-сервер (например, `python -m http.server 8000`) и перейди на `http://localhost:8000`.
-Для Telegram нужен публичный HTTPS-адрес.
-
-## Подключение к Telegram
-1. Создай бота через `@BotFather` командой `/newbot`.
-2. Размести содержимое этой папки на HTTPS-хостинге (например, GitHub Pages, Netlify или Vercel).
-3. В `@BotFather` настрой Mini App / Main App URL на HTTPS-адрес сайта.
-4. Открой бота и запусти Mini App.
-
-## Важно перед публичным запуском
-Это стартовая версия: состояние счёта хранится на устройстве пользователя и может быть изменено очисткой данных браузера. Для рейтинга, синхронизации между устройствами и защиты баланса нужен сервер с базой данных и проверкой Telegram `initData` на серверной стороне.
-
-Котировки поступают из Binance Spot WebSocket. Доступность соединения зависит от сети и региона. Это не торговая платформа и не финансовая рекомендация; реальные деньги не используются.
+## Data sources
+Binance public Spot market-data REST API and WebSocket streams. Market-data access can vary by network/region. The app does not execute real orders or connect to a real trading account.

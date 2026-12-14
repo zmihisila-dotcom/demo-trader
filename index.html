@@ -12,7 +12,7 @@
   <main class="app">
     <header class="top">
       <div><div class="eyebrow">ТРЕЙДИНГ-СИМУЛЯТОР</div><h1>DEMO <span>TRADER</span></h1></div>
-      <div class="live"><i></i> LIVE</div>
+      <div class="live"><i></i> DEMO LIVE</div>
     </header>
 
     <section class="balance card">
@@ -28,15 +28,33 @@
     </nav>
 
     <section id="market" class="panel">
-      <div class="section-title"><h2>Криптовалюты</h2><span class="muted small" id="connection">Подключение…</span></div>
+      <div class="section-title"><h2>Рынок</h2><span class="muted small" id="connection">Загрузка котировок…</span></div>
       <div id="coins" class="coins"></div>
+
+      <section class="chart-card card">
+        <div class="chart-head">
+          <div><div class="muted small" id="chartName">BITCOIN / USDT</div><div class="chart-price" id="chartPrice">—</div></div>
+          <div class="chart-change" id="chartChange">Загрузка…</div>
+        </div>
+        <div class="intervals" id="intervals">
+          <button class="interval active" data-interval="1m">1м</button>
+          <button class="interval" data-interval="5m">5м</button>
+          <button class="interval" data-interval="15m">15м</button>
+          <button class="interval" data-interval="1h">1ч</button>
+          <button class="interval" data-interval="4h">4ч</button>
+          <button class="interval" data-interval="1d">1д</button>
+        </div>
+        <div class="chart-wrap"><canvas id="candleChart"></canvas><div id="chartMessage" class="chart-message">Загружаем свечи…</div></div>
+        <div class="chart-legend"><span><i class="green-dot"></i> Рост</span><span><i class="red-dot"></i> Падение</span><span id="candleTime">Данные рынка</span></div>
+      </section>
+
       <section class="trade card">
-        <div class="section-title"><h2>Сделка</h2><span class="pill" id="selectedSymbol">BTC/USDT</span></div>
-        <div class="selected-price" id="selectedPrice">Загрузка цены…</div>
+        <div class="section-title"><h2>Демо-сделка</h2><span class="pill" id="selectedSymbol">BTC/USDT</span></div>
+        <div class="selected-price" id="selectedPrice">—</div>
         <label for="amount">Сумма сделки (USDT)</label>
         <div class="input-wrap"><span>$</span><input id="amount" type="number" min="1" step="1" value="100" inputmode="decimal"></div>
         <div class="trade-actions"><button id="buy" class="buy">Купить</button><button id="sell" class="sell">Продать</button></div>
-        <p class="hint">Сделки виртуальные. Комиссия симуляции: 0.1%.</p>
+        <p class="hint">Только виртуальные средства. Комиссия симуляции: 0.1%. Реальные сделки не совершаются.</p>
       </section>
     </section>
 
@@ -50,7 +68,7 @@
       <div id="historyList" class="list card"></div>
     </section>
 
-    <footer>Учебный симулятор · Не является биржей</footer>
+    <footer>Учебный симулятор · Котировки рынка · Без реальных денег</footer>
   </main>
   <div id="toast" class="toast"></div>
   <script src="app.js"></script>
