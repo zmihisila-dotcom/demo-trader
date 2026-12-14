@@ -10,12 +10,12 @@
 </head>
 <body>
   <main class="app">
-    <header class="top"><div><div class="eyebrow">ТРЕЙДИНГ-СИМУЛЯТОР</div><h1>DEMO <span>TRADER</span></h1></div><div class="live"><i></i> DEMO LIVE</div></header>
+    <header class="top"><div class="brand"><div class="brand-icon">↗</div><div><div class="eyebrow">УЧЕБНЫЙ СИМУЛЯТОР</div><h1>DEMO <span>TRADER</span></h1></div></div><div class="live"><i></i> ДЕМО РЕЖИМ</div></header>
     <section class="balance card">
       <div class="muted">КАПИТАЛ ДЕМО-СЧЁТА</div><div class="money" id="equity">$10,000.00</div>
       <div class="balance-bottom"><span>Свободно: <b id="cash">$10,000.00</b></span><span id="pnl" class="positive">+$0.00 (0.00%)</span></div>
     </section>
-    <nav class="tabs"><button class="tab active" data-tab="market">Рынок</button><button class="tab" data-tab="portfolio">Портфель</button><button class="tab" data-tab="ai">AI</button><button class="tab" data-tab="history">История</button></nav>
+    <nav class="tabs"><button class="tab active" data-tab="market">⌁ График</button><button class="tab" data-tab="portfolio">▣ Портфель</button><button class="tab" data-tab="ai">✦ AI</button><button class="tab" data-tab="history">◷ История</button></nav>
     <section id="market" class="panel">
       <div class="section-title"><h2>Рынок</h2><span class="muted small" id="connection">Загрузка котировок…</span></div>
       <div id="coins" class="coins"></div>
@@ -29,13 +29,22 @@
         <div class="chart-legend"><span><i class="green-dot"></i> Рост</span><span><i class="red-dot"></i> Падение</span><span id="candleTime">Данные рынка</span></div>
       </section>
       <section class="trade card">
-        <div class="section-title"><h2>Открыть позицию</h2><span class="pill" id="selectedSymbol">BTC/USDT</span></div>
+        <div class="section-title"><h2>Торговля</h2><span class="pill" id="selectedSymbol">BTC/USDT</span></div>
         <div class="selected-price" id="selectedPrice">—</div>
-        <div class="trade-grid"><div><label for="amount">Маржа (USDT) <button class="info-btn" data-help="margin" aria-label="Что такое маржа?">ⓘ</button></label><div class="input-wrap"><span>$</span><input id="amount" type="number" min="1" step="1" value="100" inputmode="decimal"></div></div>
-        <div><label for="leverage">Плечо симулятора <button class="info-btn" data-help="leverage" aria-label="Что такое плечо?">ⓘ</button></label><select id="leverage"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5" selected>5×</option><option value="10">10×</option></select></div></div>
-        <div class="order-preview" id="orderPreview">Объём позиции: —</div>
-        <div class="trade-actions"><button id="long" class="buy">Открыть Long ↗ <span class="info-inline" data-help="long">ⓘ</span></button><button id="short" class="sell">Открыть Short ↘ <span class="info-inline" data-help="short">ⓘ</span></button></div>
-        <p class="hint">Только учебная симуляция. Long получает виртуальную прибыль при росте цены, Short — при падении. Плечо увеличивает и прибыль, и убыток. Реальные сделки не совершаются.</p>
+        <div class="trade-mode"><button class="mode-btn active" data-mode="spot">◈ Спот</button><button class="mode-btn" data-mode="futures">↗ Long / Short</button></div>
+        <div id="spotTrade" class="trade-mode-panel">
+          <label for="spotAmount">Сумма в USDT</label><div class="input-wrap"><span>$</span><input id="spotAmount" type="number" min="1" step="1" value="100" inputmode="decimal"></div>
+          <div class="order-preview" id="spotPreview">Количество монет: —</div>
+          <div class="trade-actions"><button id="spotBuy" class="buy">Купить <span>↗</span></button><button id="spotSell" class="sell">Продать <span>↘</span></button></div>
+          <p class="hint">Спот: покупаешь монету за виртуальные USDT. Она появится в разделе «Активы» портфеля. Плеча нет.</p>
+        </div>
+        <div id="futuresTrade" class="trade-mode-panel hidden">
+          <div class="trade-grid"><div><label for="amount">Маржа (USDT) <button class="info-btn" data-help="margin" aria-label="Что такое маржа?">ⓘ</button></label><div class="input-wrap"><span>$</span><input id="amount" type="number" min="1" step="1" value="100" inputmode="decimal"></div></div>
+          <div><label for="leverage">Плечо <button class="info-btn" data-help="leverage" aria-label="Что такое плечо?">ⓘ</button></label><select id="leverage"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5" selected>5×</option><option value="10">10×</option></select></div></div>
+          <div class="order-preview" id="orderPreview">Объём позиции: —</div>
+          <div class="trade-actions"><button id="long" class="buy">Long ↗ <span class="info-inline" data-help="long">ⓘ</span></button><button id="short" class="sell">Short ↘ <span class="info-inline" data-help="short">ⓘ</span></button></div>
+          <p class="hint">Это виртуальные позиции. Плечо усиливает и прибыль, и убыток. Реальные сделки не совершаются.</p>
+        </div>
       </section>
     </section>
     <section id="portfolio" class="panel hidden">
@@ -46,7 +55,7 @@
         <div class="stat-card"><span>Закрытый результат</span><b id="portfolioRealized">—</b></div>
       </div>
       <div class="portfolio-note">Все суммы виртуальные. Текущий результат меняется вместе с рыночной ценой.</div>
-      <div class="section-title"><h2>Открытые позиции</h2><span class="muted small">Демо-счёт</span></div><div id="positions" class="positions"></div><div class="section-title section-gap"><h2>Старые спотовые активы</h2></div><div id="holdings" class="list card"></div></section>
+      <div class="portfolio-switch"><button class="portfolio-tab active" data-portfolio="assets">◈ Активы</button><button class="portfolio-tab" data-portfolio="positions">↗ Позиции</button></div><div id="portfolioAssets"><div class="section-title"><h2>Мои активы</h2><span class="muted small">Спот</span></div><div id="holdings" class="list card"></div></div><div id="portfolioPositions" class="hidden"><div class="section-title"><h2>Открытые позиции</h2><span class="muted small">Long / Short</span></div><div id="positions" class="positions"></div></div></section>
     <section id="ai" class="panel hidden">
       <div class="section-title"><h2>DEMO AI</h2><span class="pill">Помощник</span></div>
       <div class="ai-intro">Задавай вопросы о рынке или попроси разобрать график и свои виртуальные позиции.</div>
