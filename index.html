@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#10141d" />
+  <title>DEMO TRADER</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div><div class="eyebrow">ТРЕЙДИНГ-СИМУЛЯТОР</div><h1>DEMO <span>TRADER</span></h1></div>
+      <div class="live"><i></i> LIVE</div>
+    </header>
+
+    <section class="balance card">
+      <div class="muted">ВИРТУАЛЬНЫЙ БАЛАНС</div>
+      <div class="money" id="equity">$10,000.00</div>
+      <div class="balance-bottom"><span>Свободно: <b id="cash">$10,000.00</b></span><span id="pnl" class="positive">+$0.00 (0.00%)</span></div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="market">Рынок</button>
+      <button class="tab" data-tab="portfolio">Портфель</button>
+      <button class="tab" data-tab="history">История</button>
+    </nav>
+
+    <section id="market" class="panel">
+      <div class="section-title"><h2>Криптовалюты</h2><span class="muted small" id="connection">Подключение…</span></div>
+      <div id="coins" class="coins"></div>
+      <section class="trade card">
+        <div class="section-title"><h2>Сделка</h2><span class="pill" id="selectedSymbol">BTC/USDT</span></div>
+        <div class="selected-price" id="selectedPrice">Загрузка цены…</div>
+        <label for="amount">Сумма сделки (USDT)</label>
+        <div class="input-wrap"><span>$</span><input id="amount" type="number" min="1" step="1" value="100" inputmode="decimal"></div>
+        <div class="trade-actions"><button id="buy" class="buy">Купить</button><button id="sell" class="sell">Продать</button></div>
+        <p class="hint">Сделки виртуальные. Комиссия симуляции: 0.1%.</p>
+      </section>
+    </section>
+
+    <section id="portfolio" class="panel hidden">
+      <div class="section-title"><h2>Мои активы</h2><span class="muted small">Демо-счёт</span></div>
+      <div id="holdings" class="list card"></div>
+    </section>
+
+    <section id="history" class="panel hidden">
+      <div class="section-title"><h2>История сделок</h2><span class="muted small">Последние операции</span></div>
+      <div id="historyList" class="list card"></div>
+    </section>
+
+    <footer>Учебный симулятор · Не является биржей</footer>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
