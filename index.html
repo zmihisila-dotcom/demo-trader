@@ -17,7 +17,7 @@
     </section>
     <nav class="tabs"><button class="tab active" data-tab="market">⌁ График</button><button class="tab" data-tab="portfolio">▣ Портфель</button><button class="tab" data-tab="ai">✦ AI</button><button class="tab" data-tab="history">◷ История</button></nav>
     <section id="market" class="panel">
-      <div class="section-title"><h2>Рынок</h2><span class="muted small" id="connection">Загрузка котировок…</span></div>
+      <div class="section-title"><h2>Рынок</h2><div class="market-status"><span class="muted small" id="connection">Загрузка котировок…</span><button id="refreshPrices" class="refresh-btn" type="button" aria-label="Обновить котировки">↻</button></div></div><div class="quote-updated" id="quoteUpdated">Ожидание рыночных данных…</div>
       <div id="coins" class="coins"></div>
       <section class="chart-card card">
         <div class="chart-head"><div><div class="muted small" id="chartName">BITCOIN / USDT</div><div class="chart-price" id="chartPrice">—</div></div><div class="chart-change" id="chartChange">Загрузка…</div></div>
@@ -57,12 +57,27 @@
       <div class="portfolio-note">Все суммы виртуальные. Текущий результат меняется вместе с рыночной ценой.</div>
       <div class="portfolio-switch"><button class="portfolio-tab active" data-portfolio="assets">◈ Активы</button><button class="portfolio-tab" data-portfolio="positions">↗ Позиции</button></div><div id="portfolioAssets"><div class="section-title"><h2>Мои активы</h2><span class="muted small">Спот</span></div><div id="holdings" class="list card"></div></div><div id="portfolioPositions" class="hidden"><div class="section-title"><h2>Открытые позиции</h2><span class="muted small">Long / Short</span></div><div id="positions" class="positions"></div></div></section>
     <section id="ai" class="panel hidden">
-      <div class="section-title"><h2>DEMO AI</h2><span class="pill">Помощник</span></div>
-      <div class="ai-intro">Задавай вопросы о рынке или попроси разобрать график и свои виртуальные позиции.</div>
-      <div id="aiStatus" class="ai-status">Чат готов. Для ответов настоящего ИИ нужно подключить защищённый сервер.</div>
-      <div id="aiMessages" class="ai-messages"><div class="ai-bubble assistant">Привет! Я DEMO AI. После подключения сервера смогу анализировать выбранную монету, график и твои демо-позиции.</div></div>
-      <form id="aiForm" class="ai-form"><input id="aiInput" type="text" maxlength="700" placeholder="Напиши вопрос…" autocomplete="off"><button type="submit" id="aiSend">Отправить</button></form>
-      <div class="ai-footnote">AI не совершает сделки. Его ответы — аналитические предположения, а не гарантии.</div>
+      <div class="section-title"><h2>DEMO AI</h2><span class="pill">Учебный помощник</span></div>
+      <div id="aiHome">
+        <div class="ai-intro">Выбери отдельный инструмент — каждый работает со своим контекстом.</div>
+        <div class="ai-feature-grid">
+          <button class="ai-feature" data-ai-feature="chart"><span class="ai-feature-icon">⌁</span><b>Анализ графика</b><small>Тренд, свечи и объём выбранной монеты</small><span class="ai-arrow">→</span></button>
+          <button class="ai-feature" data-ai-feature="portfolio"><span class="ai-feature-icon">▣</span><b>Анализ портфеля</b><small>Активы, виртуальный PnL и распределение</small><span class="ai-arrow">→</span></button>
+          <button class="ai-feature" data-ai-feature="learn"><span class="ai-feature-icon">✦</span><b>ИИ-наставник</b><small>Объяснение терминов и обучение</small><span class="ai-arrow">→</span></button>
+          <button class="ai-feature" data-ai-feature="chat"><span class="ai-feature-icon">◌</span><b>Свободный чат</b><small>Задай любой вопрос о симуляторе</small><span class="ai-arrow">→</span></button>
+          <button class="ai-feature wide" data-ai-feature="review"><span class="ai-feature-icon">◷</span><b>Разбор сделок</b><small>Разбор истории твоих виртуальных операций</small><span class="ai-arrow">→</span></button>
+        </div>
+      </div>
+      <div id="aiWorkspace" class="hidden">
+        <button id="aiBack" class="ai-back" type="button">← Все инструменты</button>
+        <div class="ai-work-title"><div><div class="muted small">DEMO AI · ИНСТРУМЕНТ</div><h3 id="aiFeatureTitle">Анализ графика</h3></div><span class="pill" id="aiFeatureTag">BTC/USDT</span></div>
+        <div id="aiFeatureDescription" class="ai-intro"></div>
+        <div id="aiStatus" class="ai-status">Для ответов ИИ нужно подключить защищённый сервер. API-ключ нельзя помещать в файлы GitHub Pages.</div>
+        <div id="aiMessages" class="ai-messages"><div class="ai-bubble assistant">Выбери вопрос ниже или напиши свой.</div></div>
+        <div id="aiQuickPrompts" class="ai-quick-prompts"></div>
+        <form id="aiForm" class="ai-form"><input id="aiInput" type="text" maxlength="700" placeholder="Напиши вопрос…" autocomplete="off"><button type="submit" id="aiSend">Отправить</button></form>
+      </div>
+      <div class="ai-footnote">DEMO AI предназначен для обучения и разбора виртуальных операций. Он не совершает сделки и не выдаёт гарантированных прогнозов.</div>
     </section>
     <section id="history" class="panel hidden"><div class="section-title"><h2>История операций</h2><span class="muted small">Последние операции</span></div><div id="historyList" class="list card"></div></section>
     <footer>Учебный симулятор · Котировки рынка · Без реальных денег</footer>
