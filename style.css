@@ -6,3 +6,29 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,Bli
 .trade{margin-top:4px}.pill{font-size:11px;color:#b9c8ff;background:#293656;padding:6px 9px;border-radius:20px}.selected-price{font-size:25px;font-weight:800;margin:10px 0 18px}.trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}.input-wrap,select{display:flex;align-items:center;background:#111722;border:1px solid var(--line);border-radius:11px;padding:0 12px;color:white;width:100%;min-width:0}.input-wrap span{color:var(--muted)}input{background:transparent;border:0;outline:0;color:white;font-size:16px;padding:13px 8px;width:100%;min-width:0}select{height:46px;font-size:15px}.order-preview{font-size:11px;color:#bdc8da;margin-top:11px}.trade-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}button{font:inherit;cursor:pointer}.trade-actions button{border:0;border-radius:11px;padding:14px 7px;font-weight:800;color:#07130f}.buy{background:var(--green)}.sell{background:var(--red);color:#26080d!important}.hint{font-size:11px;color:var(--muted);margin:12px 0 0;line-height:1.45}
 .positions{display:grid;gap:10px}.position{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.position-top,.position-bottom{display:flex;justify-content:space-between;gap:10px;align-items:center}.position-top{margin-bottom:12px}.direction{font-size:11px;font-weight:800;padding:5px 8px;border-radius:7px}.direction.long{background:#16372f;color:var(--green)}.direction.short{background:#3a202a;color:var(--red)}.position-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:11px;color:var(--muted)}.position-grid b{display:block;color:var(--text);font-size:13px;margin-top:4px}.position-bottom{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.close-position{border:0;border-radius:8px;background:#303b52;color:white;font-weight:700;padding:9px 13px}.section-gap{margin-top:22px}.list{padding:0;overflow:hidden}.list-row{display:flex;justify-content:space-between;gap:12px;padding:15px 16px;border-bottom:1px solid var(--line)}.list-row:last-child{border:0}.list-title{font-weight:700}.list-sub{font-size:11px;color:var(--muted);margin-top:4px}.right{text-align:right}.empty{padding:24px;text-align:center;color:var(--muted);font-size:13px}.hidden{display:none!important}footer{text-align:center;color:#657188;font-size:10px;margin:24px 0 0}.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:#303b52;color:white;padding:11px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;max-width:90%;font-size:13px;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:500px){.app{padding-top:32px}.coins{grid-template-columns:1fr 1fr}.chart-wrap{height:330px}}
+
+/* Beginner help, portfolio dashboard and AI chat */
+.info-btn,.info-inline{border:0;background:#303b52;color:#dbe4ff;border-radius:50%;width:18px;height:18px;font-size:11px;font-weight:800;display:inline-grid;place-items:center;vertical-align:middle;padding:0;margin-left:4px}
+.info-inline{background:rgba(0,0,0,.18);color:inherit;margin-left:5px}
+.portfolio-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:10px}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0}
+.stat-card span{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+.stat-card b{font-size:17px;overflow-wrap:anywhere}
+.portfolio-note,.ai-intro,.ai-footnote{font-size:11px;color:var(--muted);line-height:1.5;margin:8px 2px 16px}
+.ai-status{padding:11px 12px;border:1px solid #5b4b2b;background:#302819;color:#f0d49a;border-radius:10px;font-size:11px;line-height:1.45;margin-bottom:12px}
+.ai-messages{display:flex;flex-direction:column;gap:9px;min-height:180px;max-height:48vh;overflow:auto;padding:2px 0 12px}
+.ai-bubble{max-width:90%;padding:11px 13px;border-radius:13px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-bubble.assistant{background:var(--card);border:1px solid var(--line);align-self:flex-start}
+.ai-bubble.user{background:#293656;align-self:flex-end}
+.ai-form{display:flex;gap:8px}
+.ai-form input{background:#111722;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;min-width:0}
+.ai-form button,.modal-ok{border:0;background:var(--blue);color:white;border-radius:10px;padding:0 13px;font-weight:750;font-size:12px;flex-shrink:0}
+.ai-form button:disabled{opacity:.55}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:20;display:grid;place-items:center;padding:22px}
+.modal-card{position:relative;background:#1b2331;border:1px solid var(--line);border-radius:18px;padding:22px;width:min(100%,390px);box-shadow:0 18px 60px rgba(0,0,0,.4)}
+.modal-kicker{font-size:10px;letter-spacing:1.7px;color:var(--blue);font-weight:800;margin-bottom:9px}
+.modal-card h2{font-size:20px;margin:0 30px 12px 0}
+.modal-card p{color:#c4cede;font-size:14px;line-height:1.6;margin:0 0 20px}
+.modal-close{position:absolute;right:13px;top:10px;border:0;background:transparent;color:var(--muted);font-size:27px}
+.modal-ok{width:100%;padding:12px}
+@media(max-width:370px){.tabs{gap:3px}.tab{font-size:11px;padding:10px 2px}.stat-card b{font-size:15px}}

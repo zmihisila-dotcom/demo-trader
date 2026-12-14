@@ -25,3 +25,41 @@ function setZoom(n){visibleCount=Math.max(12,Math.min(250,n));drawChart()}$("zoo
 const canvas=$("candleChart");let pointers=new Map(),gesture=null;canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1)gesture={x:e.clientX,offset:endOffset,count:visibleCount};else if(pointers.size===2){let a=[...pointers.values()];gesture={distance:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),count:visibleCount,offset:endOffset}}});canvas.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2&&gesture?.distance){let a=[...pointers.values()],d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);setZoom(Math.round(gesture.count*gesture.distance/Math.max(20,d)))}else if(pointers.size===1&&gesture?.x!==undefined){let dx=e.clientX-gesture.x,step=canvas.clientWidth/visibleCount;endOffset=Math.max(0,Math.min(candles.length-visibleCount,gesture.offset+Math.round(dx/Math.max(1,step))));drawChart()}});function endPointer(e){pointers.delete(e.pointerId);if(!pointers.size)gesture=null;else if(pointers.size===1){let p=[...pointers.values()][0];gesture={x:p.x,offset:endOffset,count:visibleCount}}}canvas.addEventListener("pointerup",endPointer);canvas.addEventListener("pointercancel",endPointer);canvas.addEventListener("wheel",e=>{e.preventDefault();setZoom(Math.round(visibleCount*(e.deltaY>0?1.15:.87)))},{passive:false});
 function connectCandleStream(){if(socket){try{socket.close()}catch(e){}socket=null}clearTimeout(retryTimer);const stream=`${selected.toLowerCase()}usdt@kline_${interval}`;try{socket=new WebSocket(`wss://data-stream.binance.vision:443/ws/${stream}`)}catch(e){scheduleCandleReconnect();return}socket.onopen=()=>setStatus("Свечной график обновляется онлайн","positive");socket.onmessage=e=>{try{const d=JSON.parse(e.data),k=d.k;if(!k)return;let c={time:k.t,open:+k.o,high:+k.h,low:+k.l,close:+k.c,volume:+k.v},idx=candles.findIndex(x=>x.time===c.time);if(idx>=0)candles[idx]=c;else{candles.push(c);if(candles.length>500)candles.shift()}prices[selected]=c.close;updatePriceLabels();drawChart();render()}catch(err){}};socket.onerror=()=>setStatus("Свечной поток временно недоступен","negative");socket.onclose=()=>scheduleCandleReconnect()}
 function scheduleCandleReconnect(){clearTimeout(retryTimer);retryTimer=setTimeout(()=>{if(document.visibilityState==="visible")connectCandleStream()},5000)}window.addEventListener("resize",drawChart);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){loadPrices();if(!socket||socket.readyState>1)connectCandleStream()}});render();loadPrices();loadCandles();setInterval(loadPrices,30000);setInterval(()=>{renderPositions();$("equity").textContent=money(equity())},1000);
+
+// Beginner-friendly explanations.
+const helpText={
+ margin:{title:"Маржа",text:"Маржа — часть виртуального баланса, выделенная для позиции. Например, при марже $100 и плече 5× размер позиции будет $500. Это только учебный расчёт."},
+ leverage:{title:"Плечо",text:"Плечо увеличивает размер позиции относительно маржи. При 5× позиция в пять раз больше выделенной маржи. Поэтому изменение цены сильнее влияет и на виртуальную прибыль, и на виртуальный убыток."},
+ long:{title:"Long",text:"Long — виртуальная позиция в расчёте на рост цены. Если цена вырастет, результат обычно будет положительным; если упадёт — отрицательным."},
+ short:{title:"Short",text:"Short — виртуальная позиция в расчёте на падение цены. Если цена упадёт, результат обычно будет положительным; если вырастет — отрицательным."}
+};
+function showHelp(key){const item=helpText[key];if(!item)return;$("helpTitle").textContent=item.title;$("helpText").textContent=item.text;$("helpModal").classList.remove("hidden")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-help]");if(b){e.preventDefault();e.stopPropagation();showHelp(b.dataset.help)}});
+function closeHelp(){$("helpModal").classList.add("hidden")}
+$("helpClose").onclick=closeHelp;$("helpOk").onclick=closeHelp;$("helpModal").addEventListener("click",e=>{if(e.target===$("helpModal"))closeHelp()});
+
+// Portfolio totals use the existing virtual account state.
+function renderPortfolioStats(){
+ const realized=state.history.reduce((sum,t)=>sum+(Number(t.pnl)||0),0),u=unrealized(),eq=equity();
+ $("portfolioEquity").textContent=money(eq);$("portfolioCash").textContent=money(state.cash);
+ $("portfolioUnrealized").textContent=(u>=0?"+":"")+money(u);$("portfolioUnrealized").className=u>=0?"positive":"negative";
+ $("portfolioRealized").textContent=(realized>=0?"+":"")+money(realized);$("portfolioRealized").className=realized>=0?"positive":"negative";
+}
+const previousRender=render;
+render=function(){previousRender();renderPortfolioStats()};
+
+// Real AI is called only through a secure server endpoint. Never put API keys in GitHub Pages.
+const AI_API_URL="";
+function addAIMessage(text,role){const el=document.createElement("div");el.className="ai-bubble "+role;el.textContent=text;$("aiMessages").appendChild(el);$("aiMessages").scrollTop=$("aiMessages").scrollHeight}
+$("aiForm").addEventListener("submit",async e=>{
+ e.preventDefault();const input=$("aiInput"),question=input.value.trim();if(!question)return;
+ addAIMessage(question,"user");input.value="";
+ if(!AI_API_URL){addAIMessage("Настоящий ИИ пока не подключён. Для него нужен защищённый сервер: API-ключ нельзя хранить в коде сайта на GitHub Pages. Интерфейс чата готов, следующим шагом подключим сервер.","assistant");return}
+ const btn=$("aiSend");btn.disabled=true;btn.textContent="…";
+ try{
+  const context={symbol:selected,price:prices[selected]||null,change24h:changes[selected]||0,interval,positions:state.positions.map(p=>({symbol:p.symbol,side:p.side,entry:p.entry,quantity:p.qty,leverage:p.leverage,margin:p.margin,unrealizedPnl:posPnl(p)})),portfolio:{equity:equity(),cash:state.cash,unrealizedPnl:unrealized()}};
+  const response=await fetch(AI_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:question,context})});
+  if(!response.ok)throw new Error("AI server error");const data=await response.json();addAIMessage(data.reply||data.message||"Сервер не вернул ответ.","assistant");
+ }catch(err){addAIMessage("Не удалось получить ответ от AI-сервера. Проверь подключение.","assistant")}
+ finally{btn.disabled=false;btn.textContent="Отправить"}
+});
