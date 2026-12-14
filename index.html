@@ -15,7 +15,7 @@
       <div class="muted">КАПИТАЛ ДЕМО-СЧЁТА</div><div class="money" id="equity">$10,000.00</div>
       <div class="balance-bottom"><span>Свободно: <b id="cash">$10,000.00</b></span><span id="pnl" class="positive">+$0.00 (0.00%)</span></div>
     </section>
-    <nav class="tabs"><button class="tab active" data-tab="market">⌁ График</button><button class="tab" data-tab="portfolio">▣ Портфель</button><button class="tab" data-tab="ai">✦ AI</button><button class="tab" data-tab="history">◷ История</button></nav>
+    <nav class="tabs"><button class="tab active" data-tab="market">⌁ График</button><button class="tab" data-tab="portfolio">▣ Портфель</button><button class="tab" data-tab="history">◷ История</button></nav>
     <section id="market" class="panel">
       <div class="section-title"><h2>Рынок</h2><div class="market-status"><span class="muted small" id="connection">Загрузка котировок…</span><button id="refreshPrices" class="refresh-btn" type="button" aria-label="Обновить котировки">↻</button></div></div><div class="quote-updated" id="quoteUpdated">Ожидание рыночных данных…</div>
       <div id="coins" class="coins"></div>
@@ -34,14 +34,14 @@
         <div class="trade-mode"><button class="mode-btn active" data-mode="spot">◈ Спот</button><button class="mode-btn" data-mode="futures">↗ Long / Short</button></div>
         <div id="spotTrade" class="trade-mode-panel">
           <label for="spotAmount">Сумма в USDT</label><div class="input-wrap"><span>$</span><input id="spotAmount" type="number" min="1" step="1" value="100" inputmode="decimal"></div>
-          <div class="order-preview" id="spotPreview">Количество монет: —</div>
+          <div class="trade-grid protection-inputs"><div><label for="spotSL">Stop Loss (необязательно) <button class="info-btn" data-help="stopLoss" aria-label="Что такое Stop Loss?">ⓘ</button></label><div class="input-wrap"><span>$</span><input id="spotSL" type="number" min="0" step="any" placeholder="Цена SL" inputmode="decimal"></div></div><div><label for="spotTP">Take Profit (необязательно) <button class="info-btn" data-help="takeProfit" aria-label="Что такое Take Profit?">ⓘ</button></label><div class="input-wrap"><span>$</span><input id="spotTP" type="number" min="0" step="any" placeholder="Цена TP" inputmode="decimal"></div></div></div><div class="order-preview" id="spotPreview">Количество монет: —</div>
           <div class="trade-actions"><button id="spotBuy" class="buy">Купить <span>↗</span></button><button id="spotSell" class="sell">Продать <span>↘</span></button></div>
           <p class="hint">Спот: покупаешь монету за виртуальные USDT. Она появится в разделе «Активы» портфеля. Плеча нет.</p>
         </div>
         <div id="futuresTrade" class="trade-mode-panel hidden">
           <div class="trade-grid"><div><label for="amount">Маржа (USDT) <button class="info-btn" data-help="margin" aria-label="Что такое маржа?">ⓘ</button></label><div class="input-wrap"><span>$</span><input id="amount" type="number" min="1" step="1" value="100" inputmode="decimal"></div></div>
           <div><label for="leverage">Плечо <button class="info-btn" data-help="leverage" aria-label="Что такое плечо?">ⓘ</button></label><select id="leverage"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5" selected>5×</option><option value="10">10×</option></select></div></div>
-          <div class="order-preview" id="orderPreview">Объём позиции: —</div>
+          <div class="trade-grid protection-inputs"><div><label for="futuresSL">Stop Loss (необязательно) <button class="info-btn" data-help="stopLoss" aria-label="Что такое Stop Loss?">ⓘ</button></label><div class="input-wrap"><span>$</span><input id="futuresSL" type="number" min="0" step="any" placeholder="Цена SL" inputmode="decimal"></div></div><div><label for="futuresTP">Take Profit (необязательно) <button class="info-btn" data-help="takeProfit" aria-label="Что такое Take Profit?">ⓘ</button></label><div class="input-wrap"><span>$</span><input id="futuresTP" type="number" min="0" step="any" placeholder="Цена TP" inputmode="decimal"></div></div></div><div class="order-preview" id="orderPreview">Объём позиции: —</div>
           <div class="trade-actions"><button id="long" class="buy">Long ↗ <span class="info-inline" data-help="long">ⓘ</span></button><button id="short" class="sell">Short ↘ <span class="info-inline" data-help="short">ⓘ</span></button></div>
           <p class="hint">Это виртуальные позиции. Плечо усиливает и прибыль, и убыток. Реальные сделки не совершаются.</p>
         </div>
@@ -56,31 +56,8 @@
       </div>
       <div class="portfolio-note">Все суммы виртуальные. Текущий результат меняется вместе с рыночной ценой.</div>
       <div class="portfolio-switch"><button class="portfolio-tab active" data-portfolio="assets">◈ Активы</button><button class="portfolio-tab" data-portfolio="positions">↗ Позиции</button></div><div id="portfolioAssets"><div class="section-title"><h2>Мои активы</h2><span class="muted small">Спот</span></div><div id="holdings" class="list card"></div></div><div id="portfolioPositions" class="hidden"><div class="section-title"><h2>Открытые позиции</h2><span class="muted small">Long / Short</span></div><div id="positions" class="positions"></div></div></section>
-    <section id="ai" class="panel hidden">
-      <div class="section-title"><h2>DEMO AI</h2><span class="pill">Учебный помощник</span></div>
-      <div id="aiHome">
-        <div class="ai-intro">Выбери отдельный инструмент — каждый работает со своим контекстом.</div>
-        <div class="ai-feature-grid">
-          <button class="ai-feature" data-ai-feature="chart"><span class="ai-feature-icon">⌁</span><b>Анализ графика</b><small>Тренд, свечи и объём выбранной монеты</small><span class="ai-arrow">→</span></button>
-          <button class="ai-feature" data-ai-feature="portfolio"><span class="ai-feature-icon">▣</span><b>Анализ портфеля</b><small>Активы, виртуальный PnL и распределение</small><span class="ai-arrow">→</span></button>
-          <button class="ai-feature" data-ai-feature="learn"><span class="ai-feature-icon">✦</span><b>ИИ-наставник</b><small>Объяснение терминов и обучение</small><span class="ai-arrow">→</span></button>
-          <button class="ai-feature" data-ai-feature="chat"><span class="ai-feature-icon">◌</span><b>Свободный чат</b><small>Задай любой вопрос о симуляторе</small><span class="ai-arrow">→</span></button>
-          <button class="ai-feature wide" data-ai-feature="review"><span class="ai-feature-icon">◷</span><b>Разбор сделок</b><small>Разбор истории твоих виртуальных операций</small><span class="ai-arrow">→</span></button>
-        </div>
-      </div>
-      <div id="aiWorkspace" class="hidden">
-        <button id="aiBack" class="ai-back" type="button">← Все инструменты</button>
-        <div class="ai-work-title"><div><div class="muted small">DEMO AI · ИНСТРУМЕНТ</div><h3 id="aiFeatureTitle">Анализ графика</h3></div><span class="pill" id="aiFeatureTag">BTC/USDT</span></div>
-        <div id="aiFeatureDescription" class="ai-intro"></div>
-        <div id="aiStatus" class="ai-status">Для ответов ИИ нужно подключить защищённый сервер. API-ключ нельзя помещать в файлы GitHub Pages.</div>
-        <div id="aiMessages" class="ai-messages"><div class="ai-bubble assistant">Выбери вопрос ниже или напиши свой.</div></div>
-        <div id="aiQuickPrompts" class="ai-quick-prompts"></div>
-        <form id="aiForm" class="ai-form"><input id="aiInput" type="text" maxlength="700" placeholder="Напиши вопрос…" autocomplete="off"><button type="submit" id="aiSend">Отправить</button></form>
-      </div>
-      <div class="ai-footnote">DEMO AI предназначен для обучения и разбора виртуальных операций. Он не совершает сделки и не выдаёт гарантированных прогнозов.</div>
-    </section>
     <section id="history" class="panel hidden"><div class="section-title"><h2>История операций</h2><span class="muted small">Последние операции</span></div><div id="historyList" class="list card"></div></section>
-    <footer>Учебный симулятор · Котировки рынка · Без реальных денег</footer>
+    <footer>Учебный симулятор · SL / TP · Без реальных денег</footer>
   </main>
   <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
       <div class="modal-card"><button id="helpClose" class="modal-close" aria-label="Закрыть">×</button><div class="modal-kicker">ПОДСКАЗКА</div><h2 id="helpTitle">Термин</h2><p id="helpText"></p><button id="helpOk" class="modal-ok">Понятно</button></div>
