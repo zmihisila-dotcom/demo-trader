@@ -12,10 +12,10 @@
   <main class="app">
     <header class="top"><div class="brand"><div class="brand-icon">↗</div><div><div class="eyebrow">УЧЕБНЫЙ СИМУЛЯТОР</div><h1>DEMO <span>TRADER</span></h1></div></div><div class="live"><i></i> ДЕМО РЕЖИМ</div></header>
     <section class="balance card">
-      <div class="muted">КАПИТАЛ ДЕМО-СЧЁТА</div><div class="money" id="equity">$10,000.00</div>
+      <div class="muted" id="balLabel">КАПИТАЛ ДЕМО-СЧЁТА</div><div class="money" id="equity">$10,000.00</div>
       <div class="balance-bottom"><span>Свободно: <b id="cash">$10,000.00</b></span><span id="pnl" class="positive">+$0.00 (0.00%)</span></div>
     </section>
-    <nav class="tabs"><button class="tab active" data-tab="market">⌁ График</button><button class="tab" data-tab="portfolio">▣ Портфель</button><button class="tab" data-tab="history">◷ История</button></nav>
+    <nav class="tabs"><button class="tab active" data-tab="market">⌁ График</button><button class="tab" data-tab="portfolio">▣ Портфель</button><button class="tab" data-tab="history">◷ История</button><button class="tab" data-tab="profile">☺ Профиль</button></nav>
     <section id="market" class="panel">
       <div class="section-title"><h2>Рынок</h2><div class="market-status"><span class="muted small" id="connection">Загрузка котировок…</span><button id="refreshPrices" class="refresh-btn" type="button" aria-label="Обновить котировки">↻</button></div></div><div class="quote-updated" id="quoteUpdated">Ожидание рыночных данных…</div>
       <div id="coins" class="coins"></div>
@@ -57,6 +57,23 @@
       <div class="portfolio-note">Все суммы виртуальные. Текущий результат меняется вместе с рыночной ценой.</div>
       <div class="portfolio-switch"><button class="portfolio-tab active" data-portfolio="assets">◈ Активы</button><button class="portfolio-tab" data-portfolio="positions">↗ Позиции</button></div><div id="portfolioAssets"><div class="section-title"><h2>Мои активы</h2><span class="muted small">Спот</span></div><div id="holdings" class="list card"></div></div><div id="portfolioPositions" class="hidden"><div class="section-title"><h2>Открытые позиции</h2><span class="muted small">Long / Short</span></div><div id="positions" class="positions"></div></div></section>
     <section id="history" class="panel hidden"><div class="section-title"><h2>История операций</h2><span class="muted small">Последние операции</span></div><div id="historyList" class="list card"></div></section>
+    <section id="profile" class="panel hidden">
+      <div class="profile-card card"><div class="avatar" id="profAvatar"></div><div class="profile-main"><div class="prof-name" id="profName">Трейдер</div><div class="prof-level" id="profLevel">Уровень 1</div><div class="xp-bar"><i id="xpFill"></i></div><div class="muted small" id="xpText"></div></div><button id="profEdit" class="edit-btn" type="button" aria-label="Редактировать профиль">✎</button></div>
+      <div id="profEditor" class="card editor hidden">
+        <label for="nickInput">Никнейм (2–20 символов)</label><div class="input-wrap"><input id="nickInput" type="text" maxlength="20" autocomplete="off"></div>
+        <label style="margin-top:12px">Аватар</label><div id="avatarGrid" class="avatar-grid"></div>
+        <button id="avTelegram" class="link-btn" type="button">Использовать фото из Telegram</button>
+        <button id="profSave" class="modal-ok" type="button" style="margin-top:12px">Сохранить</button>
+      </div>
+      <div class="section-title"><h2>Стартовый баланс</h2><span class="muted small">выбери счёт</span></div>
+      <div id="acctSwitch" class="acct-switch"></div>
+      <div class="section-title"><h2>Статистика</h2><span class="muted small" id="statsLabel"></span></div>
+      <div id="profStats" class="portfolio-stats"></div>
+      <div class="section-title" style="margin-top:18px"><h2>Рейтинг</h2><span class="muted small">по доходности</span></div>
+      <div class="rating-tabs"><button class="portfolio-tab rating-tab" data-rating="100">$100</button><button class="portfolio-tab rating-tab" data-rating="1000">$1 000</button><button class="portfolio-tab rating-tab" data-rating="10000">$10 000</button></div>
+      <div id="ratingList" class="list card"></div><div id="ratingNote" class="portfolio-note"></div>
+      <button id="resetAcct" class="reset-btn" type="button">Сбросить этот счёт</button>
+    </section>
     <footer>Учебный симулятор · SL / TP · Без реальных денег</footer>
   </main>
   <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
